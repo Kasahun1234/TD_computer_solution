@@ -10,10 +10,11 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { AddTaskForm, type AddTaskFormValues } from '@/components/forms/add-task-form';
 import type { Task } from '@/lib/placeholder-data';
 import { UserContext, type UserContextType } from '@/app/dashboard/layout';
+import useLocalStorage from '@/hooks/use-local-storage';
 
 export default function TasksPage() {
     const { user } = React.useContext(UserContext as React.Context<UserContextType>);
-    const [tasks, setTasks] = React.useState(initialTasks);
+    const [tasks, setTasks] = useLocalStorage<Task[]>('tasks', initialTasks);
     const [isDialogOpen, setIsDialogOpen] = React.useState(false);
 
     // Only Habtamu (id: 3) and Tekletsadik (id: 2) can add tasks
@@ -66,7 +67,7 @@ export default function TasksPage() {
                     <DialogDescription>
                         Fill in the details below to create a new task. It will require admin approval.
                     </DialogDescription>
-                </DialogHeader>
+                </Header>
                 <AddTaskForm onSubmit={handleFormSubmit} />
             </DialogContent>
         </Dialog>

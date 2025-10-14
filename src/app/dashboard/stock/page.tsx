@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { StockTable } from "@/components/tables/stock-table";
-import { stockItems } from "@/lib/placeholder-data";
+import { stockItems as initialStockItems } from "@/lib/placeholder-data";
 import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
 import {
@@ -16,10 +16,11 @@ import {
 } from "@/components/ui/dialog"
 import { AddStockItemForm } from "@/components/forms/add-stock-item-form";
 import type { StockItem } from '@/lib/placeholder-data';
+import useLocalStorage from '@/hooks/use-local-storage';
 
 export default function StockPage() {
     const [isDialogOpen, setIsDialogOpen] = React.useState(false);
-    const [stockData, setStockData] = React.useState(stockItems);
+    const [stockData, setStockData] = useLocalStorage<StockItem[]>('stockData', initialStockItems);
 
     const handleFormSubmit = (newItem: Omit<StockItem, 'id' | 'status' | 'lastUpdated'>) => {
         const newStockItem: StockItem = {
