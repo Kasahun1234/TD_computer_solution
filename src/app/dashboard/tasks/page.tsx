@@ -16,6 +16,12 @@ export default function TasksPage() {
     const { user } = React.useContext(UserContext as React.Context<UserContextType>);
     const [tasks, setTasks] = useLocalStorage<Task[]>('tasks', initialTasks);
     const [isDialogOpen, setIsDialogOpen] = React.useState(false);
+    const [hasMounted, setHasMounted] = React.useState(false);
+
+    React.useEffect(() => {
+        setHasMounted(true);
+    }, []);
+
 
     // Only Habtamu (id: 3) and Tekletsadik (id: 2) can add tasks
     const canAddTask = user?.id === '2' || user?.id === '3';
@@ -58,7 +64,7 @@ export default function TasksPage() {
                     )}
                 </CardHeader>
                 <CardContent>
-                    <TasksTable data={tasks} />
+                    <TasksTable data={hasMounted ? tasks : []} />
                 </CardContent>
             </Card>
              <DialogContent>
