@@ -67,7 +67,7 @@ export default function TasksPage() {
                     <DialogDescription>
                         Fill in the details below to create a new task. It will require admin approval.
                     </DialogDescription>
-                </Header>
+                </DialogHeader>
                 <AddTaskForm onSubmit={handleFormSubmit} />
             </DialogContent>
         </Dialog>
