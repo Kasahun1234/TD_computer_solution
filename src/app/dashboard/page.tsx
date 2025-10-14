@@ -6,7 +6,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { StatCard } from '@/components/dashboard/stat-card';
-import { OverviewChart } from '@/components/dashboard/overview-chart';
 import { RecentActivity } from '@/components/dashboard/recent-activity';
 import { DollarSign, Users, ClipboardList, AlertTriangle } from 'lucide-react';
 import { tasks } from '@/lib/placeholder-data';
@@ -46,27 +45,17 @@ export default function DashboardPage() {
           description="Active employees in the system"
         />
       </div>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
-        <Card className="col-span-1 lg:col-span-4">
-          <CardHeader>
-            <CardTitle className='font-headline'>Overview</CardTitle>
-          </CardHeader>
-          <CardContent className="pl-2">
-            <OverviewChart />
-          </CardContent>
-        </Card>
-        <Card className="col-span-1 lg:col-span-3">
-          <CardHeader>
-            <CardTitle className='font-headline'>Recent Activity</CardTitle>
-            <CardDescription>
-              A log of recent maintenance and sales activities.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <RecentActivity />
-          </CardContent>
-        </Card>
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle className='font-headline'>Recent Activity</CardTitle>
+          <CardDescription>
+            A log of recent maintenance and sales activities.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <RecentActivity />
+        </CardContent>
+      </Card>
     </div>
   );
 }
