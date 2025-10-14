@@ -63,6 +63,28 @@ export const users: User[] = [
     totalEarn: 0,
     paidSalary: 0,
     avatar: PlaceHolderImages.find(img => img.id === 'user2')!
+  },
+  {
+    id: '3',
+    name: 'Habtamu',
+    role: 'employee',
+    branch: 'Sales',
+    salary: 0,
+    commissionPercent: 8,
+    totalEarn: 0,
+    paidSalary: 0,
+    avatar: PlaceHolderImages.find(img => img.id === 'user3')!
+  },
+  {
+    id: '4',
+    name: 'Abebe Mesfin',
+    role: 'employee',
+    branch: 'Maintenance',
+    salary: 0,
+    commissionPercent: 10,
+    totalEarn: 0,
+    paidSalary: 0,
+    avatar: PlaceHolderImages.find(img => img.id === 'user4')!
   }
 ];
 
