@@ -27,22 +27,26 @@ export default function DashboardLayout({
   const router = useRouter();
   const searchParams = useSearchParams();
   const role = searchParams.get('role');
-
-  React.useEffect(() => {
-    if (!role) {
-      router.push('/login');
-    }
-  }, [role, router]);
+  const userId = searchParams.get('userId');
 
   const user = React.useMemo(() => {
     if (role === 'admin') {
       return users.find((u) => u.role === 'admin');
     }
-    // For demo, just pick the first employee if role is not admin or not set
-    return users.find((u) => u.role === 'employee');
-  }, [role]);
+    if (userId) {
+      return users.find((u) => u.id === userId && u.role === 'employee');
+    }
+    return null;
+  }, [role, userId]);
 
-  if (!role) {
+  React.useEffect(() => {
+    if (!user) {
+      router.push('/login');
+    }
+  }, [user, router]);
+
+
+  if (!user) {
     return null; // or a loading spinner
   }
 

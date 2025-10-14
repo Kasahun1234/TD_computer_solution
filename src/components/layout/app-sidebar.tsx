@@ -47,7 +47,10 @@ export function AppSidebar() {
   const navItems = user?.role === 'admin' ? adminNavItems : employeeNavItems;
 
   const getQueryString = (href: string) => {
-    return `${href}?role=${user?.role || 'employee'}`;
+    if (user?.role === 'admin') {
+      return `${href}?role=admin`;
+    }
+    return `${href}?userId=${user?.id}`;
   }
 
   return (
