@@ -64,7 +64,7 @@ export function AddStockItemForm({ onSubmit }: AddStockItemFormProps) {
             <FormItem>
               <FormLabel>Item Name</FormLabel>
               <FormControl>
-                <Input placeholder="e.g., 15.6\" LED Screen" {...field} />
+               <Input placeholder='e.g., 15.6" LED Screen' {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
