@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user1",
+      "description": "Admin Manager Avatar",
+      "imageUrl": "https://picsum.photos/seed/user1/100/100",
+      "imageHint": "professional man"
+    },
+    {
+      "id": "user2",
+      "description": "Tekletsadik Dawit Avatar",
+      "imageUrl": "https://picsum.photos/seed/user2/100/100",
+      "imageHint": "technician working"
+    },
+    {
+      "id": "user3",
+      "description": "Habtamu Avatar",
+      "imageUrl": "https://picsum.photos/seed/user3/100/100",
+      "imageHint": "friendly employee"
+    },
+    {
+      "id": "user4",
+      "description": "Abebe Mesfin Avatar",
+      "imageUrl": "https://picsum.photos/seed/user4/100/100",
+      "imageHint": "person smiling"
+    },
+    {
+      "id": "login-bg",
+      "description": "Login page background image",
+      "imageUrl": "https://picsum.photos/seed/loginbg/1920/1080",
+      "imageHint": "modern office"
+    }
+  ]
 }
