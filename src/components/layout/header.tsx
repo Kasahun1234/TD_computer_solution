@@ -17,7 +17,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LogOut, User as UserIcon, Settings } from 'lucide-react';
-import { UserContext, type UserContextType } from '@/app/(dashboard)/layout';
+import { UserContext, type UserContextType } from '@/app/dashboard/layout';
 
 const pathToTitle: { [key: string]: string } = {
     '/dashboard': 'Dashboard Overview',
@@ -71,7 +71,7 @@ export function Header() {
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
-              <Link href="/">
+              <Link href="/login">
                 <LogOut className="mr-2 h-4 w-4" />
                 <span>Log out</span>
               </Link>

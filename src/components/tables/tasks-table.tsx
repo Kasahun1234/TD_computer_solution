@@ -35,7 +35,7 @@ import { Badge } from '@/components/ui/badge';
 import { MoreHorizontal, CheckCircle, XCircle, Clock } from 'lucide-react';
 import type { Task } from '@/lib/placeholder-data';
 import { users } from '@/lib/placeholder-data';
-import { UserContext, type UserContextType } from '@/app/(dashboard)/layout';
+import { UserContext, type UserContextType } from '@/app/dashboard/layout';
 import { useToast } from '@/hooks/use-toast';
 
 export function TasksTable({ data }: { data: Task[] }) {

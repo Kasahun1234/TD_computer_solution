@@ -11,6 +11,7 @@ import { Header } from '@/components/layout/header';
 import { useSearchParams } from 'next/navigation';
 import { users } from '@/lib/placeholder-data';
 import type { User } from '@/lib/placeholder-data';
+import { useRouter } from 'next/navigation';
 
 export interface UserContextType {
   user: User | null;
@@ -23,16 +24,27 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const router = useRouter();
   const searchParams = useSearchParams();
-  const role = searchParams.get('role') || 'employee';
+  const role = searchParams.get('role');
+
+  React.useEffect(() => {
+    if (!role) {
+      router.push('/login');
+    }
+  }, [role, router]);
 
   const user = React.useMemo(() => {
     if (role === 'admin') {
       return users.find((u) => u.role === 'admin');
     }
-    // For demo, just pick the first employee
+    // For demo, just pick the first employee if role is not admin or not set
     return users.find((u) => u.role === 'employee');
   }, [role]);
+
+  if (!role) {
+    return null; // or a loading spinner
+  }
 
   return (
     <UserContext.Provider value={{ user: user || null }}>

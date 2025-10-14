@@ -23,7 +23,7 @@ import {
   HandCoins,
   LogOut,
 } from 'lucide-react';
-import { UserContext, type UserContextType } from '@/app/(dashboard)/layout';
+import { UserContext, type UserContextType } from '@/app/dashboard/layout';
 
 const adminNavItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -80,7 +80,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip="Logout">
-              <Link href="/">
+              <Link href="/login">
                 <LogOut />
                 <span>Logout</span>
               </Link>
